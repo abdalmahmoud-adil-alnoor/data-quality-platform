@@ -12,3 +12,8 @@
 
 يتوفر ملف المشروع المضغوط في [`data-quality-platform.zip`](data-quality-platform.zip).
 
+
+
+## Portfolio
+
+Project page: [Data Quality Platform by Abdalmahmoud Adil Alnoor Suliman](https://abdalmahmoud-adil.pages.dev/en/projects/data-quality-platform/) · [Arabic project page](https://abdalmahmoud-adil.pages.dev/ar/projects/data-quality-platform/) · [Portfolio](https://abdalmahmoud-adil.pages.dev/en/)
