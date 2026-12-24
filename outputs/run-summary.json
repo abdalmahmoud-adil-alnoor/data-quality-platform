@@ -1,0 +1,1209 @@
+{
+  "project": "Data Quality Platform",
+  "developer": "Abdalmahmoud Adil Alnoor Suliman",
+  "developer_ar": "عبدالمحمود عادل النور سليمان",
+  "data_note": "Seeded synthetic retail data with defects injected on purpose. No real customer data.",
+  "seed": 42,
+  "rows_checked": 11156,
+  "checks_run": 23,
+  "rows_fixed": 1526,
+  "quarantined_orders": 128,
+  "before": {
+    "score": 98.18,
+    "grade": "Good",
+    "dimensions": {
+      "Completeness": 98.15,
+      "Uniqueness": 98.81,
+      "Validity": 98.21,
+      "Consistency": 95.93,
+      "Integrity": 99.2,
+      "Timeliness": 99.6
+    },
+    "checks": [
+      {
+        "name": "Customer email present",
+        "dataset": "customers",
+        "dimension": "Completeness",
+        "severity": "high",
+        "total": 3036,
+        "failed": 89,
+        "examples": [
+          "C10036",
+          "C10062",
+          "C10065",
+          "C10102",
+          "C10134"
+        ],
+        "advice_en": "Require email at signup and backfill from the CRM.",
+        "advice_ar": "اجعل البريد إلزاميا عند التسجيل واستكمله من نظام العملاء.",
+        "passed": 2947,
+        "pass_rate": 97.07
+      },
+      {
+        "name": "Customer phone present",
+        "dataset": "customers",
+        "dimension": "Completeness",
+        "severity": "medium",
+        "total": 3036,
+        "failed": 59,
+        "examples": [
+          "C10095",
+          "C10104",
+          "C10113",
+          "C10153",
+          "C10186"
+        ],
+        "advice_en": "Collect phone with OTP verification.",
+        "advice_ar": "اجمع الجوال مع التحقق برمز.",
+        "passed": 2977,
+        "pass_rate": 98.06
+      },
+      {
+        "name": "Customer city present",
+        "dataset": "customers",
+        "dimension": "Completeness",
+        "severity": "medium",
+        "total": 3036,
+        "failed": 46,
+        "examples": [
+          "C10006",
+          "C10087",
+          "C10122",
+          "C10128",
+          "C10131"
+        ],
+        "advice_en": "Use a city dropdown instead of free text.",
+        "advice_ar": "استخدم قائمة مدن بدل النص الحر.",
+        "passed": 2990,
+        "pass_rate": 98.48
+      },
+      {
+        "name": "Order total present",
+        "dataset": "orders",
+        "dimension": "Completeness",
+        "severity": "critical",
+        "total": 8000,
+        "failed": 80,
+        "examples": [
+          "O500131",
+          "O500287",
+          "O500398",
+          "O500426",
+          "O500439"
+        ],
+        "advice_en": "Compute totals in the backend, never trust the client.",
+        "advice_ar": "احسب الإجمالي في الخادم ولا تعتمد على العميل.",
+        "passed": 7920,
+        "pass_rate": 99.0
+      },
+      {
+        "name": "Product category present",
+        "dataset": "products",
+        "dimension": "Completeness",
+        "severity": "medium",
+        "total": 120,
+        "failed": 3,
+        "examples": [
+          "P1055",
+          "P1059",
+          "P1068"
+        ],
+        "advice_en": "Make category mandatory in the catalog form.",
+        "advice_ar": "اجعل الفئة إلزامية في نموذج المنتج.",
+        "passed": 117,
+        "pass_rate": 97.5
+      },
+      {
+        "name": "Customer id unique",
+        "dataset": "customers",
+        "dimension": "Uniqueness",
+        "severity": "critical",
+        "total": 3036,
+        "failed": 72,
+        "examples": [
+          "C10067",
+          "C10170",
+          "C10240",
+          "C10316",
+          "C10343"
+        ],
+        "advice_en": "Add a primary key constraint and dedupe on email and phone.",
+        "advice_ar": "أضف قيد مفتاح أساسي وادمج المكرر بالبريد والجوال.",
+        "passed": 2964,
+        "pass_rate": 97.63
+      },
+      {
+        "name": "Order id unique",
+        "dataset": "orders",
+        "dimension": "Uniqueness",
+        "severity": "critical",
+        "total": 8000,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Generate order ids from one sequence service.",
+        "advice_ar": "ولد أرقام الطلبات من خدمة واحدة.",
+        "passed": 8000,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Email format valid",
+        "dataset": "customers",
+        "dimension": "Validity",
+        "severity": "high",
+        "total": 3036,
+        "failed": 61,
+        "examples": [
+          "C10156",
+          "C10235",
+          "C10240",
+          "C10366",
+          "C10370"
+        ],
+        "advice_en": "Validate email format at entry and confirm by message.",
+        "advice_ar": "تحقق من صيغة البريد عند الإدخال وأكده برسالة.",
+        "passed": 2975,
+        "pass_rate": 97.99
+      },
+      {
+        "name": "Saudi phone format valid",
+        "dataset": "customers",
+        "dimension": "Validity",
+        "severity": "high",
+        "total": 3036,
+        "failed": 45,
+        "examples": [
+          "C10013",
+          "C10023",
+          "C10192",
+          "C10202",
+          "C10249"
+        ],
+        "advice_en": "Normalize phones to the +9665 format at entry.",
+        "advice_ar": "وحد صيغة الجوال إلى +9665 عند الإدخال.",
+        "passed": 2991,
+        "pass_rate": 98.52
+      },
+      {
+        "name": "Age in human range",
+        "dataset": "customers",
+        "dimension": "Validity",
+        "severity": "medium",
+        "total": 3036,
+        "failed": 24,
+        "examples": [
+          "C10109",
+          "C10139",
+          "C10358",
+          "C10859",
+          "C11065"
+        ],
+        "advice_en": "Store date of birth and derive age.",
+        "advice_ar": "خزن تاريخ الميلاد واحسب العمر منه.",
+        "passed": 3012,
+        "pass_rate": 99.21
+      },
+      {
+        "name": "Loyalty tier allowed",
+        "dataset": "customers",
+        "dimension": "Validity",
+        "severity": "low",
+        "total": 3036,
+        "failed": 31,
+        "examples": [
+          "C10039",
+          "C10045",
+          "C10099",
+          "C10386",
+          "C10516"
+        ],
+        "advice_en": "Use an enum in the database.",
+        "advice_ar": "استخدم قائمة قيم ثابتة في قاعدة البيانات.",
+        "passed": 3005,
+        "pass_rate": 98.98
+      },
+      {
+        "name": "City spelling standard",
+        "dataset": "customers",
+        "dimension": "Consistency",
+        "severity": "medium",
+        "total": 3036,
+        "failed": 422,
+        "examples": [
+          "C10000",
+          "C10001",
+          "C10002",
+          "C10003",
+          "C10004"
+        ],
+        "advice_en": "Map city variants to one canonical list.",
+        "advice_ar": "اربط صيغ المدينة بقائمة موحدة.",
+        "passed": 2614,
+        "pass_rate": 86.1
+      },
+      {
+        "name": "Product price positive",
+        "dataset": "products",
+        "dimension": "Validity",
+        "severity": "critical",
+        "total": 120,
+        "failed": 4,
+        "examples": [
+          "P1048",
+          "P1051",
+          "P1071",
+          "P1115"
+        ],
+        "advice_en": "Add a check constraint for positive prices.",
+        "advice_ar": "أضف قيدا يمنع الأسعار السالبة.",
+        "passed": 116,
+        "pass_rate": 96.67
+      },
+      {
+        "name": "Stock not negative",
+        "dataset": "products",
+        "dimension": "Validity",
+        "severity": "high",
+        "total": 120,
+        "failed": 3,
+        "examples": [
+          "P1057",
+          "P1065",
+          "P1113"
+        ],
+        "advice_en": "Block overselling in the inventory service.",
+        "advice_ar": "امنع البيع فوق المخزون في خدمة المخزون.",
+        "passed": 117,
+        "pass_rate": 97.5
+      },
+      {
+        "name": "Quantity at least one",
+        "dataset": "orders",
+        "dimension": "Validity",
+        "severity": "high",
+        "total": 8000,
+        "failed": 96,
+        "examples": [
+          "O500003",
+          "O500021",
+          "O500033",
+          "O500100",
+          "O500374"
+        ],
+        "advice_en": "Reject zero quantity lines at checkout.",
+        "advice_ar": "ارفض الكمية صفر عند الدفع.",
+        "passed": 7904,
+        "pass_rate": 98.8
+      },
+      {
+        "name": "Discount between zero and one",
+        "dataset": "orders",
+        "dimension": "Validity",
+        "severity": "critical",
+        "total": 8000,
+        "failed": 64,
+        "examples": [
+          "O500383",
+          "O500463",
+          "O500543",
+          "O500640",
+          "O500697"
+        ],
+        "advice_en": "Store discount as a rate with a database check.",
+        "advice_ar": "خزن الخصم كنسبة مع قيد في قاعدة البيانات.",
+        "passed": 7936,
+        "pass_rate": 99.2
+      },
+      {
+        "name": "Order status standard",
+        "dataset": "orders",
+        "dimension": "Consistency",
+        "severity": "medium",
+        "total": 8000,
+        "failed": 64,
+        "examples": [
+          "O500051",
+          "O500255",
+          "O500315",
+          "O500336",
+          "O500447"
+        ],
+        "advice_en": "Use one status enum across services.",
+        "advice_ar": "استخدم قائمة حالات واحدة في كل الخدمات.",
+        "passed": 7936,
+        "pass_rate": 99.2
+      },
+      {
+        "name": "Ship date not before order date",
+        "dataset": "orders",
+        "dimension": "Consistency",
+        "severity": "high",
+        "total": 8000,
+        "failed": 150,
+        "examples": [
+          "O500002",
+          "O500006",
+          "O500064",
+          "O500088",
+          "O500202"
+        ],
+        "advice_en": "Validate date order in the shipping workflow.",
+        "advice_ar": "تحقق من ترتيب التواريخ في سير الشحن.",
+        "passed": 7850,
+        "pass_rate": 98.12
+      },
+      {
+        "name": "Order total arithmetic",
+        "dataset": "orders",
+        "dimension": "Consistency",
+        "severity": "critical",
+        "total": 8000,
+        "failed": 267,
+        "examples": [
+          "O500003",
+          "O500021",
+          "O500033",
+          "O500100",
+          "O500124"
+        ],
+        "advice_en": "Recompute totals server side and audit mismatches.",
+        "advice_ar": "أعد حساب الإجمالي في الخادم وراجع الفروقات.",
+        "passed": 7733,
+        "pass_rate": 96.66
+      },
+      {
+        "name": "Order customer exists",
+        "dataset": "orders",
+        "dimension": "Integrity",
+        "severity": "critical",
+        "total": 8000,
+        "failed": 80,
+        "examples": [
+          "O500014",
+          "O500106",
+          "O500128",
+          "O500322",
+          "O500370"
+        ],
+        "advice_en": "Add a foreign key from orders to customers.",
+        "advice_ar": "أضف مفتاحا خارجيا من الطلبات إلى العملاء.",
+        "passed": 7920,
+        "pass_rate": 99.0
+      },
+      {
+        "name": "Order product exists",
+        "dataset": "orders",
+        "dimension": "Integrity",
+        "severity": "critical",
+        "total": 8000,
+        "failed": 48,
+        "examples": [
+          "O500463",
+          "O500464",
+          "O500937",
+          "O500978",
+          "O501135"
+        ],
+        "advice_en": "Add a foreign key from orders to products.",
+        "advice_ar": "أضف مفتاحا خارجيا من الطلبات إلى المنتجات.",
+        "passed": 7952,
+        "pass_rate": 99.4
+      },
+      {
+        "name": "Order date not in future",
+        "dataset": "orders",
+        "dimension": "Timeliness",
+        "severity": "high",
+        "total": 8000,
+        "failed": 32,
+        "examples": [
+          "O500064",
+          "O500304",
+          "O501045",
+          "O501356",
+          "O501560"
+        ],
+        "advice_en": "Use server time for order timestamps.",
+        "advice_ar": "استخدم وقت الخادم لطابع الطلب.",
+        "passed": 7968,
+        "pass_rate": 99.6
+      },
+      {
+        "name": "Order total not extreme outlier",
+        "dataset": "orders",
+        "dimension": "Validity",
+        "severity": "medium",
+        "total": 8000,
+        "failed": 117,
+        "examples": [
+          "O500124",
+          "O500162",
+          "O500249",
+          "O500295",
+          "O500304"
+        ],
+        "advice_en": "Flag extreme totals for manual review before settlement.",
+        "advice_ar": "راجع الإجماليات المتطرفة يدويا قبل التسوية.",
+        "passed": 7883,
+        "pass_rate": 98.54
+      }
+    ],
+    "failed_rows_total": 1857
+  },
+  "after": {
+    "score": 99.63,
+    "grade": "Excellent",
+    "dimensions": {
+      "Completeness": 98.83,
+      "Uniqueness": 100.0,
+      "Validity": 99.51,
+      "Consistency": 100.0,
+      "Integrity": 100.0,
+      "Timeliness": 100.0
+    },
+    "checks": [
+      {
+        "name": "Customer email present",
+        "dataset": "customers",
+        "dimension": "Completeness",
+        "severity": "high",
+        "total": 3000,
+        "failed": 89,
+        "examples": [
+          "C10036",
+          "C10062",
+          "C10065",
+          "C10102",
+          "C10134"
+        ],
+        "advice_en": "Require email at signup and backfill from the CRM.",
+        "advice_ar": "اجعل البريد إلزاميا عند التسجيل واستكمله من نظام العملاء.",
+        "passed": 2911,
+        "pass_rate": 97.03
+      },
+      {
+        "name": "Customer phone present",
+        "dataset": "customers",
+        "dimension": "Completeness",
+        "severity": "medium",
+        "total": 3000,
+        "failed": 59,
+        "examples": [
+          "C10095",
+          "C10104",
+          "C10113",
+          "C10153",
+          "C10186"
+        ],
+        "advice_en": "Collect phone with OTP verification.",
+        "advice_ar": "اجمع الجوال مع التحقق برمز.",
+        "passed": 2941,
+        "pass_rate": 98.03
+      },
+      {
+        "name": "Customer city present",
+        "dataset": "customers",
+        "dimension": "Completeness",
+        "severity": "medium",
+        "total": 3000,
+        "failed": 45,
+        "examples": [
+          "C10006",
+          "C10087",
+          "C10122",
+          "C10128",
+          "C10131"
+        ],
+        "advice_en": "Use a city dropdown instead of free text.",
+        "advice_ar": "استخدم قائمة مدن بدل النص الحر.",
+        "passed": 2955,
+        "pass_rate": 98.5
+      },
+      {
+        "name": "Order total present",
+        "dataset": "orders",
+        "dimension": "Completeness",
+        "severity": "critical",
+        "total": 7872,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Compute totals in the backend, never trust the client.",
+        "advice_ar": "احسب الإجمالي في الخادم ولا تعتمد على العميل.",
+        "passed": 7872,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Product category present",
+        "dataset": "products",
+        "dimension": "Completeness",
+        "severity": "medium",
+        "total": 120,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Make category mandatory in the catalog form.",
+        "advice_ar": "اجعل الفئة إلزامية في نموذج المنتج.",
+        "passed": 120,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Customer id unique",
+        "dataset": "customers",
+        "dimension": "Uniqueness",
+        "severity": "critical",
+        "total": 3000,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Add a primary key constraint and dedupe on email and phone.",
+        "advice_ar": "أضف قيد مفتاح أساسي وادمج المكرر بالبريد والجوال.",
+        "passed": 3000,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Order id unique",
+        "dataset": "orders",
+        "dimension": "Uniqueness",
+        "severity": "critical",
+        "total": 7872,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Generate order ids from one sequence service.",
+        "advice_ar": "ولد أرقام الطلبات من خدمة واحدة.",
+        "passed": 7872,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Email format valid",
+        "dataset": "customers",
+        "dimension": "Validity",
+        "severity": "high",
+        "total": 3000,
+        "failed": 60,
+        "examples": [
+          "C10156",
+          "C10235",
+          "C10240",
+          "C10366",
+          "C10370"
+        ],
+        "advice_en": "Validate email format at entry and confirm by message.",
+        "advice_ar": "تحقق من صيغة البريد عند الإدخال وأكده برسالة.",
+        "passed": 2940,
+        "pass_rate": 98.0
+      },
+      {
+        "name": "Saudi phone format valid",
+        "dataset": "customers",
+        "dimension": "Validity",
+        "severity": "high",
+        "total": 3000,
+        "failed": 45,
+        "examples": [
+          "C10013",
+          "C10023",
+          "C10192",
+          "C10202",
+          "C10249"
+        ],
+        "advice_en": "Normalize phones to the +9665 format at entry.",
+        "advice_ar": "وحد صيغة الجوال إلى +9665 عند الإدخال.",
+        "passed": 2955,
+        "pass_rate": 98.5
+      },
+      {
+        "name": "Age in human range",
+        "dataset": "customers",
+        "dimension": "Validity",
+        "severity": "medium",
+        "total": 3000,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Store date of birth and derive age.",
+        "advice_ar": "خزن تاريخ الميلاد واحسب العمر منه.",
+        "passed": 3000,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Loyalty tier allowed",
+        "dataset": "customers",
+        "dimension": "Validity",
+        "severity": "low",
+        "total": 3000,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Use an enum in the database.",
+        "advice_ar": "استخدم قائمة قيم ثابتة في قاعدة البيانات.",
+        "passed": 3000,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "City spelling standard",
+        "dataset": "customers",
+        "dimension": "Consistency",
+        "severity": "medium",
+        "total": 3000,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Map city variants to one canonical list.",
+        "advice_ar": "اربط صيغ المدينة بقائمة موحدة.",
+        "passed": 3000,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Product price positive",
+        "dataset": "products",
+        "dimension": "Validity",
+        "severity": "critical",
+        "total": 120,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Add a check constraint for positive prices.",
+        "advice_ar": "أضف قيدا يمنع الأسعار السالبة.",
+        "passed": 120,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Stock not negative",
+        "dataset": "products",
+        "dimension": "Validity",
+        "severity": "high",
+        "total": 120,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Block overselling in the inventory service.",
+        "advice_ar": "امنع البيع فوق المخزون في خدمة المخزون.",
+        "passed": 120,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Quantity at least one",
+        "dataset": "orders",
+        "dimension": "Validity",
+        "severity": "high",
+        "total": 7872,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Reject zero quantity lines at checkout.",
+        "advice_ar": "ارفض الكمية صفر عند الدفع.",
+        "passed": 7872,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Discount between zero and one",
+        "dataset": "orders",
+        "dimension": "Validity",
+        "severity": "critical",
+        "total": 7872,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Store discount as a rate with a database check.",
+        "advice_ar": "خزن الخصم كنسبة مع قيد في قاعدة البيانات.",
+        "passed": 7872,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Order status standard",
+        "dataset": "orders",
+        "dimension": "Consistency",
+        "severity": "medium",
+        "total": 7872,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Use one status enum across services.",
+        "advice_ar": "استخدم قائمة حالات واحدة في كل الخدمات.",
+        "passed": 7872,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Ship date not before order date",
+        "dataset": "orders",
+        "dimension": "Consistency",
+        "severity": "high",
+        "total": 7872,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Validate date order in the shipping workflow.",
+        "advice_ar": "تحقق من ترتيب التواريخ في سير الشحن.",
+        "passed": 7872,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Order total arithmetic",
+        "dataset": "orders",
+        "dimension": "Consistency",
+        "severity": "critical",
+        "total": 7872,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Recompute totals server side and audit mismatches.",
+        "advice_ar": "أعد حساب الإجمالي في الخادم وراجع الفروقات.",
+        "passed": 7872,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Order customer exists",
+        "dataset": "orders",
+        "dimension": "Integrity",
+        "severity": "critical",
+        "total": 7872,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Add a foreign key from orders to customers.",
+        "advice_ar": "أضف مفتاحا خارجيا من الطلبات إلى العملاء.",
+        "passed": 7872,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Order product exists",
+        "dataset": "orders",
+        "dimension": "Integrity",
+        "severity": "critical",
+        "total": 7872,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Add a foreign key from orders to products.",
+        "advice_ar": "أضف مفتاحا خارجيا من الطلبات إلى المنتجات.",
+        "passed": 7872,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Order date not in future",
+        "dataset": "orders",
+        "dimension": "Timeliness",
+        "severity": "high",
+        "total": 7872,
+        "failed": 0,
+        "examples": [],
+        "advice_en": "Use server time for order timestamps.",
+        "advice_ar": "استخدم وقت الخادم لطابع الطلب.",
+        "passed": 7872,
+        "pass_rate": 100.0
+      },
+      {
+        "name": "Order total not extreme outlier",
+        "dataset": "orders",
+        "dimension": "Validity",
+        "severity": "medium",
+        "total": 7872,
+        "failed": 79,
+        "examples": [
+          "O500162",
+          "O500249",
+          "O500295",
+          "O500308",
+          "O500352"
+        ],
+        "advice_en": "Flag extreme totals for manual review before settlement.",
+        "advice_ar": "راجع الإجماليات المتطرفة يدويا قبل التسوية.",
+        "passed": 7793,
+        "pass_rate": 99.0
+      }
+    ],
+    "failed_rows_total": 377
+  },
+  "score_gain": 1.45,
+  "audit": [
+    {
+      "action": "trim_text",
+      "dataset": "customers",
+      "rows": 102,
+      "detail": "Removed leading and trailing spaces."
+    },
+    {
+      "action": "trim_text",
+      "dataset": "orders",
+      "rows": 64,
+      "detail": "Removed leading and trailing spaces."
+    },
+    {
+      "action": "canonical_city",
+      "dataset": "customers",
+      "rows": 383,
+      "detail": "Mapped city variants to the canonical list."
+    },
+    {
+      "action": "canonical_status",
+      "dataset": "orders",
+      "rows": 64,
+      "detail": "Lowercased and trimmed order statuses."
+    },
+    {
+      "action": "dedupe_customers",
+      "dataset": "customers",
+      "rows": 36,
+      "detail": "Removed duplicate customer ids, kept the first row."
+    },
+    {
+      "action": "fix_age",
+      "dataset": "customers",
+      "rows": 48,
+      "detail": "Replaced impossible or missing ages with the median 47 and flagged them."
+    },
+    {
+      "action": "fix_loyalty_tier",
+      "dataset": "customers",
+      "rows": 30,
+      "detail": "Reset unknown tiers to Bronze pending review."
+    },
+    {
+      "action": "fix_negative_price",
+      "dataset": "products",
+      "rows": 4,
+      "detail": "Took the absolute value of negative prices."
+    },
+    {
+      "action": "fix_negative_stock",
+      "dataset": "products",
+      "rows": 3,
+      "detail": "Floored negative stock at zero."
+    },
+    {
+      "action": "fill_category",
+      "dataset": "products",
+      "rows": 3,
+      "detail": "Filled missing category with Uncategorized for review."
+    },
+    {
+      "action": "fix_quantity",
+      "dataset": "orders",
+      "rows": 96,
+      "detail": "Raised zero quantity lines to one pending review."
+    },
+    {
+      "action": "clip_discount",
+      "dataset": "orders",
+      "rows": 64,
+      "detail": "Clipped discount rates into the 0 to 0.9 range."
+    },
+    {
+      "action": "cap_future_orders",
+      "dataset": "orders",
+      "rows": 32,
+      "detail": "Capped future order dates at the reference date."
+    },
+    {
+      "action": "fix_ship_date",
+      "dataset": "orders",
+      "rows": 150,
+      "detail": "Moved ship dates that preceded the order date."
+    },
+    {
+      "action": "recompute_totals",
+      "dataset": "orders",
+      "rows": 319,
+      "detail": "Recomputed missing or mismatched order totals from quantity, price, and discount."
+    },
+    {
+      "action": "quarantine_broken_references",
+      "dataset": "orders",
+      "rows": 128,
+      "detail": "Moved orders with unknown customer or product to quarantine_orders for investigation."
+    }
+  ],
+  "profiles": {
+    "customers": [
+      {
+        "column": "customer_id",
+        "dtype": "object",
+        "rows": 3036,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 3000,
+        "unique_pct": 98.81,
+        "top_value": "C12587",
+        "top_value_count": 2
+      },
+      {
+        "column": "full_name",
+        "dtype": "object",
+        "rows": 3036,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 160,
+        "unique_pct": 5.27,
+        "top_value": "Faisal Alzahrani",
+        "top_value_count": 29
+      },
+      {
+        "column": "email",
+        "dtype": "object",
+        "rows": 3036,
+        "missing": 89,
+        "missing_pct": 2.93,
+        "unique": 2911,
+        "unique_pct": 95.88,
+        "top_value": "user595@example.com",
+        "top_value_count": 2
+      },
+      {
+        "column": "phone",
+        "dtype": "object",
+        "rows": 3036,
+        "missing": 59,
+        "missing_pct": 1.94,
+        "unique": 2941,
+        "unique_pct": 96.87,
+        "top_value": "+966575423969",
+        "top_value_count": 2
+      },
+      {
+        "column": "city",
+        "dtype": "object",
+        "rows": 3036,
+        "missing": 46,
+        "missing_pct": 1.52,
+        "unique": 18,
+        "unique_pct": 0.59,
+        "top_value": "Riyadh",
+        "top_value_count": 852
+      },
+      {
+        "column": "age",
+        "dtype": "float64",
+        "rows": 3036,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 62,
+        "unique_pct": 2.04,
+        "min": -5.0,
+        "max": 999.0,
+        "mean": 49.11,
+        "median": 47.0,
+        "std": 51.85
+      },
+      {
+        "column": "signup_date",
+        "dtype": "datetime64[ns]",
+        "rows": 3036,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 956,
+        "unique_pct": 31.49,
+        "min": 1.6725312e+18,
+        "max": 1.7588448e+18,
+        "mean": 1.7147805438735176e+18,
+        "median": 1.714608e+18,
+        "std": 2.509726931499473e+16
+      },
+      {
+        "column": "loyalty_tier",
+        "dtype": "object",
+        "rows": 3036,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 5,
+        "unique_pct": 0.16,
+        "top_value": "Bronze",
+        "top_value_count": 1520
+      }
+    ],
+    "products": [
+      {
+        "column": "product_id",
+        "dtype": "object",
+        "rows": 120,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 120,
+        "unique_pct": 100.0,
+        "top_value": "P1104",
+        "top_value_count": 1
+      },
+      {
+        "column": "product_name",
+        "dtype": "object",
+        "rows": 120,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 120,
+        "unique_pct": 100.0,
+        "top_value": "Fashion Item 105",
+        "top_value_count": 1
+      },
+      {
+        "column": "category",
+        "dtype": "object",
+        "rows": 120,
+        "missing": 3,
+        "missing_pct": 2.5,
+        "unique": 6,
+        "unique_pct": 5.0,
+        "top_value": "Sports",
+        "top_value_count": 24
+      },
+      {
+        "column": "unit_price_sar",
+        "dtype": "float64",
+        "rows": 120,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 120,
+        "unique_pct": 100.0,
+        "min": -294.85,
+        "max": 1932.0,
+        "mean": 247.85,
+        "median": 164.53,
+        "std": 304.29
+      },
+      {
+        "column": "stock_qty",
+        "dtype": "float64",
+        "rows": 120,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 110,
+        "unique_pct": 91.67,
+        "min": -46.0,
+        "max": 896.0,
+        "mean": 437.32,
+        "median": 455.5,
+        "std": 259.14
+      }
+    ],
+    "orders": [
+      {
+        "column": "order_id",
+        "dtype": "object",
+        "rows": 8000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 8000,
+        "unique_pct": 100.0,
+        "top_value": "O507960",
+        "top_value_count": 1
+      },
+      {
+        "column": "customer_id",
+        "dtype": "object",
+        "rows": 8000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 2872,
+        "unique_pct": 35.9,
+        "top_value": "C12185",
+        "top_value_count": 10
+      },
+      {
+        "column": "product_id",
+        "dtype": "object",
+        "rows": 8000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 168,
+        "unique_pct": 2.1,
+        "top_value": "P1115",
+        "top_value_count": 90
+      },
+      {
+        "column": "order_date",
+        "dtype": "datetime64[ns]",
+        "rows": 8000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 351,
+        "unique_pct": 4.39,
+        "min": 1.7356896e+18,
+        "max": 1.811808e+18,
+        "mean": 1.7512126452000003e+18,
+        "median": 1.7511552e+18,
+        "std": 9552028828838422.0
+      },
+      {
+        "column": "ship_date",
+        "dtype": "datetime64[ns]",
+        "rows": 8000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 358,
+        "unique_pct": 4.47,
+        "min": 1.7354304e+18,
+        "max": 1.7663616e+18,
+        "mean": 1.7512308323999997e+18,
+        "median": 1.751328e+18,
+        "std": 8762525028522297.0
+      },
+      {
+        "column": "channel",
+        "dtype": "object",
+        "rows": 8000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 4,
+        "unique_pct": 0.05,
+        "top_value": "Online",
+        "top_value_count": 3372
+      },
+      {
+        "column": "status",
+        "dtype": "object",
+        "rows": 8000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 6,
+        "unique_pct": 0.07,
+        "top_value": "completed",
+        "top_value_count": 4928
+      },
+      {
+        "column": "quantity",
+        "dtype": "float64",
+        "rows": 8000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 7,
+        "unique_pct": 0.09,
+        "min": 0.0,
+        "max": 6.0,
+        "mean": 3.48,
+        "median": 3.5,
+        "std": 1.75
+      },
+      {
+        "column": "unit_price_sar",
+        "dtype": "float64",
+        "rows": 8000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 120,
+        "unique_pct": 1.5,
+        "min": 24.3,
+        "max": 1932.0,
+        "mean": 257.53,
+        "median": 166.02,
+        "std": 297.82
+      },
+      {
+        "column": "discount_rate",
+        "dtype": "float64",
+        "rows": 8000,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 8,
+        "unique_pct": 0.1,
+        "min": -0.2,
+        "max": 2.0,
+        "mean": 0.09,
+        "median": 0.05,
+        "std": 0.15
+      },
+      {
+        "column": "total_sar",
+        "dtype": "float64",
+        "rows": 8000,
+        "missing": 80,
+        "missing_pct": 1.0,
+        "unique": 2899,
+        "unique_pct": 36.24,
+        "min": 18.23,
+        "max": 170082.0,
+        "mean": 1060.92,
+        "median": 453.39,
+        "std": 4471.51
+      }
+    ]
+  },
+  "charts": [
+    "dimension-scores.png",
+    "top-failing-checks.png",
+    "severity-donut.png",
+    "missing-by-column.png"
+  ]
+}
